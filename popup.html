@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docbang</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-black: #09090B;
+      --color-gray-900: #18181B;
+      --color-gray-800: #27272A;
+      --color-gray-700: #3F3F46;
+      --color-gray-600: #52525B;
+      --color-gray-500: #71717A;
+      --color-gray-400: #A1A1AA;
+      --color-gray-300: #D4D4D8;
+      --color-gray-200: #E4E4E7;
+      --color-gray-100: #F4F4F5;
+      --color-gray-50: #FAFAFA;
+      --color-white: #FFFFFF;
+      --color-success: #22C55E;
+      --color-error: #EF4444;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --duration: 150ms;
+    }
+
+    body {
+      width: 340px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: var(--color-white);
+      color: var(--color-gray-900);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-5);
+      border-bottom: 1px solid var(--color-gray-100);
+    }
+
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--color-gray-900);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-icon svg {
+      width: 18px;
+      height: 18px;
+      color: var(--color-white);
+    }
+
+    .header h1 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-gray-900);
+      letter-spacing: -0.01em;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 2px;
+      padding: var(--space-3) var(--space-5);
+      background: var(--color-gray-50);
+      border-bottom: 1px solid var(--color-gray-100);
+    }
+
+    .tab {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-gray-500);
+      cursor: pointer;
+      transition: all var(--duration) var(--ease);
+    }
+
+    .tab svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .tab:hover {
+      color: var(--color-gray-700);
+      background: var(--color-gray-100);
+    }
+
+    .tab.active {
+      background: var(--color-white);
+      color: var(--color-gray-900);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    /* Tab Content */
+    .tab-content {
+      display: none;
+      padding: var(--space-5);
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: var(--space-4);
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-gray-500);
+      margin-bottom: var(--space-2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: var(--space-3) var(--space-3);
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: inherit;
+      background: var(--color-white);
+      color: var(--color-gray-900);
+      transition: all var(--duration) var(--ease);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--color-gray-400);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-gray-400);
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.04);
+    }
+
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Toggle */
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3) 0;
+      border-top: 1px solid var(--color-gray-100);
+      margin-top: var(--space-4);
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-gray-700);
+    }
+
+    .toggle-label svg {
+      width: 16px;
+      height: 16px;
+      color: var(--color-gray-400);
+    }
+
+    .toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--color-gray-200);
+      border-radius: 22px;
+      transition: all var(--duration) var(--ease);
+    }
+
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: var(--color-white);
+      border-radius: 50%;
+      transition: all var(--duration) var(--ease);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .toggle input:checked + .toggle-slider {
+      background: var(--color-gray-900);
+    }
+
+    .toggle input:checked + .toggle-slider::before {
+      transform: translateX(18px);
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: var(--space-3);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--duration) var(--ease);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-primary {
+      background: var(--color-gray-900);
+      color: var(--color-white);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-gray-800);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      background: var(--color-white);
+      color: var(--color-gray-600);
+      border: 1px solid var(--color-gray-200);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-gray-50);
+      border-color: var(--color-gray-300);
+    }
+
+    .btn-danger:hover {
+      color: var(--color-error);
+      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.04);
+    }
+
+    /* Status */
+    .status {
+      margin-top: var(--space-3);
+      padding: var(--space-3);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      text-align: center;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+    }
+
+    .status svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .status.success {
+      display: flex;
+      background: rgba(34, 197, 94, 0.08);
+      color: var(--color-success);
+    }
+
+    .status.error {
+      display: flex;
+      background: rgba(239, 68, 68, 0.08);
+      color: var(--color-error);
+    }
+
+    /* History */
+    .history-list {
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: var(--space-4);
+    }
+
+    .history-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .history-list::-webkit-scrollbar-thumb {
+      background: var(--color-gray-200);
+      border-radius: 4px;
+    }
+
+    .history-item {
+      padding: var(--space-3);
+      background: var(--color-gray-50);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-2);
+      cursor: pointer;
+      transition: all var(--duration) var(--ease);
+      border: 1px solid transparent;
+    }
+
+    .history-item:hover {
+      background: var(--color-white);
+      border-color: var(--color-gray-200);
+    }
+
+    .history-item .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-2);
+    }
+
+    .history-item .type {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-gray-600);
+      background: var(--color-gray-200);
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .history-item .time {
+      font-size: 11px;
+      color: var(--color-gray-400);
+    }
+
+    .history-item .input {
+      font-size: 12px;
+      color: var(--color-gray-500);
+      margin-bottom: var(--space-1);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-item .output {
+      font-size: 13px;
+      color: var(--color-gray-800);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Reference */
+    .reference-form {
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--color-gray-100);
+    }
+
+    .reference-list {
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .reference-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3);
+      background: var(--color-gray-50);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-2);
+    }
+
+    .reference-item .name {
+      font-size: 13px;
+      color: var(--color-gray-800);
+      font-weight: 500;
+    }
+
+    .reference-item .delete-btn {
+      padding: var(--space-1) var(--space-2);
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--color-gray-400);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all var(--duration) var(--ease);
+      display: flex;
+      align-items: center;
+    }
+
+    .reference-item .delete-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .reference-item .delete-btn:hover {
+      background: rgba(239, 68, 68, 0.08);
+      color: var(--color-error);
+    }
+
+    /* Empty State */
+    .empty-tip {
+      text-align: center;
+      color: var(--color-gray-400);
+      font-size: 13px;
+      padding: var(--space-6) var(--space-4);
+    }
+
+    .empty-tip svg {
+      width: 32px;
+      height: 32px;
+      margin-bottom: var(--space-3);
+      color: var(--color-gray-300);
+    }
+
+    /* Activation Styles */
+    .activation-status {
+      padding: var(--space-4);
+    }
+
+    .activation-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      color: var(--color-gray-500);
+      font-size: 13px;
+    }
+
+    .ai-helper-spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--color-gray-200);
+      border-top-color: var(--color-gray-600);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .activated-card {
+      text-align: center;
+      padding: var(--space-5);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.08) 0%, rgba(34, 197, 94, 0.02) 100%);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    .activated-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto var(--space-3);
+      background: var(--color-success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .activated-icon svg {
+      width: 24px;
+      height: 24px;
+      color: white;
+    }
+
+    .activated-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-success);
+      margin-bottom: var(--space-2);
+    }
+
+    .activated-expires {
+      font-size: 12px;
+      color: var(--color-gray-500);
+      margin-bottom: var(--space-1);
+    }
+
+    .activated-days {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-gray-700);
+    }
+
+    .activated-days span {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-success);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon48.png" alt="Docbang" style="width: 32px; height: 32px; border-radius: 6px;">
+    <h1>Docbang</h1>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="settings">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      设置
+    </button>
+    <button class="tab" data-tab="activation">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h16"/>
+        <path d="M4 6h16"/>
+        <path d="M4 18h10"/>
+      </svg>
+      AI 配置
+    </button>
+    <button class="tab" data-tab="history">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      历史
+    </button>
+    <button class="tab" data-tab="reference">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+      参考
+    </button>
+  </div>
+
+  <!-- 设置 -->
+  <div class="tab-content active" id="settings-tab">
+    <div class="toggle-group" style="border-top: none; margin-top: 0;">
+      <span class="toggle-label">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        启用插件
+      </span>
+      <label class="toggle">
+        <input type="checkbox" id="enabled" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <!-- AI 配置 -->
+  <div class="tab-content" id="activation-tab">
+    <div class="activation-status" style="padding: 0;">
+      <div class="activated-card" style="text-align: left; background: var(--color-gray-50); border-color: var(--color-gray-200);">
+        <div class="activated-text" style="color: var(--color-gray-900); margin-bottom: 6px;">连接你自己的大模型</div>
+        <div class="activated-expires" style="margin-bottom: 0; line-height: 1.6;">
+          支持 OpenAI 兼容接口。配置 Base URL、路径、API Key 和模型后，即可在网页文档中直接使用 AI 改写、翻译、总结和问答。
+        </div>
+      </div>
+    </div>
+    <div id="activationForm" style="display: block; margin-top: 16px;">
+      <div class="form-group">
+        <label>Base URL</label>
+        <input type="text" id="apiBaseUrl" placeholder="https://api.openai.com/v1">
+      </div>
+      <div class="form-group">
+        <label>路径</label>
+        <input type="text" id="apiPath" placeholder="/chat/completions">
+      </div>
+      <div class="form-group">
+        <label>API Key</label>
+        <input type="password" id="apiKey" placeholder="sk-...">
+      </div>
+      <div class="form-group">
+        <label>模型</label>
+        <input type="text" id="apiModel" placeholder="gpt-4o-mini">
+      </div>
+      <div class="form-group">
+        <label>Temperature</label>
+        <input type="number" id="apiTemperature" min="0" max="2" step="0.1" placeholder="0.7">
+      </div>
+      <button class="btn btn-primary" id="activateBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        保存配置
+      </button>
+      <button class="btn btn-secondary" id="reactivateBtn" style="margin-top: 12px; width: 100%;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <polyline points="21 3 21 9 15 9"/>
+        </svg>
+        测试连接
+      </button>
+      <div class="status" id="activationResult"></div>
+    </div>
+  </div>
+
+  <!-- 历史 -->
+  <div class="tab-content" id="history-tab">
+    <div class="history-list" id="historyList">
+      <div class="empty-tip">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <div>暂无历史记录</div>
+      </div>
+    </div>
+    <button class="btn btn-secondary btn-danger" id="clearHistoryBtn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+      </svg>
+      清空历史
+    </button>
+  </div>
+
+  <!-- 参考 -->
+  <div class="tab-content" id="reference-tab">
+    <div class="reference-form">
+      <div class="form-group">
+        <label>名称</label>
+        <input type="text" id="refName" placeholder="如：日报范文、邮件风格">
+      </div>
+      <div class="form-group">
+        <label>参考文本</label>
+        <textarea id="refContent" placeholder="粘贴范文，AI 会学习这个风格..."></textarea>
+      </div>
+      <button class="btn btn-primary" id="addRefBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        添加参考
+      </button>
+    </div>
+    <div class="reference-list" id="referenceList">
+      <div class="empty-tip">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+        <div>暂无参考文本</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
